@@ -1,0 +1,16 @@
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Idea {
+  id            Int      @id @default(autoincrement())
+  title         String
+  encryptedDesc String
+  fingerprint   String[]
+  createdAt     DateTime @default(now())
+}
